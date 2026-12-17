@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0b"><title>Mercadinho Ribeiro</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script>try{var p=JSON.parse(localStorage.getItem('mr-prefs')||'{}');var t=p.theme||'dark';if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;document.documentElement.dataset.accent=p.accent||'gray';document.documentElement.style.setProperty('--glass',p.glass==null?.7:p.glass);document.documentElement.style.fontSize=(p.font||16)+'px';if(p.anim===false)document.documentElement.classList.add('noanim')}catch(e){}</script>
+</head><body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<section class="page active" id="page-home">
+<div class="home-top">
+ <div class="home-row">
+  <img class="brandlogo" id="logoTap" src="logo.png" alt="Mercadinho Ribeiro"><div class="grow"><div class="home-sub" id="countHome">Carregando…</div></div>
+  <button id="menuBtn" class="ico glass" aria-label="Atualizar catálogo"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button>
+ </div>
+ <div class="home-hello">
+  <img id="homeAvatar" class="avatar" alt="" hidden><div id="avatarFallback" class="avatar fb">R</div>
+  <div><div id="greeting">Olá, visitante!</div><div class="home-sub">Confira o preço antes de ir ao caixa.</div></div>
+ </div>
+ <div class="search big"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+ <input id="qHome" type="search" placeholder="Buscar produto ou código" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+ <div class="cats-row">
+  <button data-q="refrig">🥤 Bebidas</button><button data-q="biscoito">🍪 Biscoitos</button>
+  <button data-q="salgadinho">🍟 Salgadinhos</button><button data-q="chocolate">🍫 Doces</button>
+  <button data-q="energetico">⚡ Energéticos</button><button data-q="agua">💧 Águas</button>
+ </div>
+</div>
+<main class="home-main">
+ <div class="sec-head"><h2>Destaques do dia</h2><button class="link" data-goto="products">Todos →</button></div>
+ <div id="featured" class="feat-list"></div>
+ <p class="home-foot"><span id="statCount">—</span> produtos · funciona offline · <span id="upd">catálogo original</span></p>
+</main>
+</section>
+<section class="page" id="page-products">
+<header class="hero glass slim">
+ <div class="top"><div class="ttl"><h1>Produtos</h1><p id="count">Carregando…</p></div><span id="net2" class="net">offline</span></div>
+ <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+ <input id="q" type="search" placeholder="Nome, código ou parte do nome…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+ <button id="clr" class="x" hidden aria-label="Limpar">×</button></div>
+</header>
+<main><section id="list"></section><div id="more"></div></main>
+</section>
+<section class="page" id="page-list">
+<header class="hero glass slim"><div class="top"><div class="ttl"><h1>Minha lista</h1><p id="listMeta">Nenhum item ainda</p></div></div></header>
+<main>
+ <div id="cartList"></div>
+ <div id="cartEmpty" class="empty glass">Sua lista está vazia.<br><button class="btn red inline" data-goto="products">Ver produtos</button></div>
+ <div id="cartFoot" class="cart-foot glass" hidden>
+  <div class="row"><span>Total estimado</span><b id="cartTotal">R$ 0,00</b></div>
+  <button id="clearCart" class="btn ghost">Limpar lista</button>
+ </div>
+</main>
+</section>
+<section class="page" id="page-profile">
+<header class="hero glass slim"><div class="top"><div class="ttl"><h1>Perfil</h1><p>Suas preferências ficam neste aparelho</p></div></div></header>
+<main>
+ <div class="glass box profile-head">
+  <label class="avatar-wrap"><img id="profileAvatar" class="avatar big" alt="" hidden><div id="profileFallback" class="avatar big fb">R</div>
+  <span class="cam">Trocar foto</span><input id="avatarFile" type="file" accept="image/*" hidden></label>
+  <div class="grow"><div id="profileHello" class="hello">Olá, visitante!</div><div class="sub">Toque na foto para escolher um avatar</div></div>
+ </div>
+ <div class="glass box">
+  <label class="field"><span>Seu nome</span><input id="nameInput" type="text" placeholder="Como quer ser chamado?" autocomplete="name" maxlength="40"></label>
+  <button id="saveName" class="btn red">Salvar nome</button>
+ </div>
+ <h2 class="sec-title">Personalização</h2>
+ <div class="glass box">
+  <div class="opt-label">Tema</div>
+  <div class="seg" id="themeSeg"><button data-theme-opt="dark">Escuro</button><button data-theme-opt="light">Claro</button><button data-theme-opt="auto">Automático</button></div>
+  <div class="opt-label">Cor de destaque</div>
+  <div class="dots" id="accentDots">
+   <button data-accent-opt="red" style="--c:#e33b3b" aria-label="Vermelho"></button>
+   <button data-accent-opt="white" style="--c:#f5f5f5" aria-label="Branco"></button>
+   <button data-accent-opt="gray" style="--c:#8a8a8a" aria-label="Cinza"></button>
+   <button data-accent-opt="black" style="--c:#111" aria-label="Preto"></button>
+   <button data-accent-opt="orange" style="--c:#f97316" aria-label="Laranja"></button>
+   <button data-accent-opt="yellow" style="--c:#eab308" aria-label="Amarelo"></button>
+   <button data-accent-opt="green" style="--c:#22c55e" aria-label="Verde"></button>
+   <button data-accent-opt="blue" style="--c:#3b82f6" aria-label="Azul"></button>
+   <button data-accent-opt="purple" style="--c:#a855f7" aria-label="Roxo"></button>
+   <button data-accent-opt="pink" style="--c:#ec4899" aria-label="Rosa"></button>
+  </div>
+  <label class="range"><span>Intensidade do Liquid Glass <b id="glassVal"></b></span><input id="glassRange" type="range" min="0" max="100" step="5"></label>
+  <label class="range"><span>Tamanho dos textos <b id="fontVal"></b></span><input id="fontRange" type="range" min="14" max="19" step="1"></label>
+  <label class="switch-row"><span>Animações</span><input id="animToggle" type="checkbox" class="switch"></label>
+  <button id="resetPrefs" class="btn ghost">Restaurar aparência padrão</button>
+ </div>
+ <h2 class="sec-title">Catálogo</h2>
+ <div class="glass box">
+  <button id="openImport" class="btn">Atualizar catálogo (relatório GDOOR)</button>
+  <button id="installBtn2" class="btn" hidden>Instalar aplicativo</button>
+ </div>
+</main>
+</section>
+<nav class="tabbar glass" aria-label="Navegação">
+ <span id="tabPill" class="pill"></span>
+ <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span></button>
+ <button data-tab="products"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 9h-13z"/><path d="M8 7a4 4 0 0 1 8 0"/></svg><span>Produtos</span></button>
+ <button data-tab="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg><span>Perfil</span></button>
+</nav>
+<div id="sheet" class="ov" hidden><div class="card glass-strong"><button class="x close" data-close>×</button>
+<div id="dName" class="dname"></div><div id="dPrice" class="dprice"></div>
+<div class="grid"><div><small>Código</small><b id="dCode"></b></div><div><small>Unidade</small><b id="dUnit"></b></div></div>
+<button id="dShare" class="btn red">Compartilhar no WhatsApp</button></div></div>
+<div id="modal" class="ov" hidden><div class="card wide glass-strong"><button class="x close" data-close>×</button><h2>Atualizar catálogo</h2>
+<div id="mStep1"><p class="muted">Selecione o novo relatório HTML exportado pelo GDOOR SLIM. Nada será alterado antes da sua confirmação.</p>
+<label class="btn red"><input id="file" type="file" accept=".html,.htm,text/html" hidden>Selecionar relatório</label>
+<button id="installBtn" class="btn" hidden>Instalar aplicativo</button><button id="resetBtn" class="btn ghost">Restaurar catálogo original</button></div>
+<div id="mStep2" hidden></div></div></div>
+<div id="scan" class="ov" hidden><div class="card glass-strong scan-card"><button class="x close" id="scanClose">×</button>
+<h2>Ler código de barras</h2><p class="muted">Aponte a câmera para o código do produto.</p>
+<video id="scanVideo" playsinline muted></video><p id="scanMsg" class="muted"></p></div></div>
+<div id="toast" class="toast glass-strong" hidden></div>
+<script src="data.js"></script><script src="app.js"></script></body></html>
